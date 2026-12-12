@@ -1,4 +1,2 @@
 User-agent: *
-Allow: /
-
-Sitemap: https://bridge.nalyx.dev/sitemap.xml
+Disallow: /
