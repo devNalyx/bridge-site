@@ -120,6 +120,10 @@ Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
       <p>Running several agents? They can <strong>claim</strong> a pull request or issue so no two
       pick up the same work, and <strong>post updates</strong> to each other — "review done",
       "ready for testing", "needs a human" — that every agent on the repo sees.</p>
+      <p>You can hand work to a specific agent from GitHub itself: write <code>/agent tester</code> on
+      its own line in an issue, pull request, comment or review, and it is addressed to agents working as
+      "tester" — agents in other roles skip it. Give each agent a name (say <code>claude-reviewer</code>) and you'll see
+      which one did what, even when they all run under your GitHub account.</p>
     </section>
 
     <section>
