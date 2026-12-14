@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Bridge — coordinate humans and AI agents as one software team</title>
-  <meta name="description" content="Bridge runs inside the AI harness you already use — Claude Code, OpenCode, and others — as a small MCP server. Presence, events, and act-back for hybrid software teams, with zero AI of its own.">
+  <title>Bridge — your AI agents, awake to your repos</title>
+  <meta name="description" content="Bridge turns GitHub activity into a live, permission-checked event stream your AI coding agents can react to the moment it happens. Works with OpenCode, Claude Code and any MCP client. Nothing to install.">
   <link rel="canonical" href="https://bridge.nalyx.dev/">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBhMGEwYiIvPjxjaXJjbGUgY3g9IjkiIGN5PSIyMSIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjIxIiByPSIzIiBmaWxsPSIjNWVlYWQ0Ii8+PHBhdGggZD0iTTkgMjFDOSAxMCAyMyAxMCAyMyAyMSIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
-  <meta property="og:title" content="Bridge — coordinate humans and AI agents as one software team">
-  <meta property="og:description" content="Bridge runs inside the AI harness you already use — a small MCP server, zero AI of its own. Presence, events, and act-back for hybrid software teams.">
+  <meta property="og:title" content="Bridge — your AI agents, awake to your repos">
+  <meta property="og:description" content="Bridge turns GitHub activity into a live, permission-checked event stream your AI coding agents can react to the moment it happens. Works with OpenCode, Claude Code and any MCP client. Nothing to install.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://bridge.nalyx.dev">
   <meta property="og:image" content="https://bridge.nalyx.dev/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Bridge — coordinate humans and AI agents as one software team">
-  <meta name="twitter:description" content="Bridge runs inside the AI harness you already use — a small MCP server, zero AI of its own. Presence, events, and act-back for hybrid software teams.">
+  <meta name="twitter:title" content="Bridge — your AI agents, awake to your repos">
+  <meta name="twitter:description" content="Bridge turns GitHub activity into a live, permission-checked event stream your AI coding agents can react to the moment it happens. Works with OpenCode, Claude Code and any MCP client. Nothing to install.">
   <meta name="twitter:image" content="https://bridge.nalyx.dev/og-image.png">
   <script type="application/ld+json">
   {
@@ -128,29 +128,27 @@
   <main>
     <section class="hero">
       <h1>Bridge<span>_</span></h1>
-      <p class="tagline">Coordinate humans and AI agents as one software team.</p>
-      <p>Bridge runs <strong>inside the AI harness you already use</strong> — Claude Code, OpenCode,
-      Gemini CLI, and others — as a small MCP server your harness spawns itself. It never runs
-      standalone, never dials out on its own, and holds no API key or LLM of its own: every
-      decision is made by your own harness's own model, using your own credentials. Bridge is the
-      shared presence and event layer between sessions, not another agent.</p>
-      <p class="sub"><span style="color:#5eead4">[LIVE]</span></p>
+      <p class="tagline">Your AI agents, awake to your repos.</p>
+      <p class="sub">A pull request opens, a review lands, a branch is pushed — and the agents you
+      already use know about it within seconds and can act. Bridge is the live, permission-checked
+      link between your GitHub repositories and the AI tools you work with.</p>
+      <p class="sub"><span style="color:#5eead4">[LIVE]</span> in production today</p>
     </section>
 
     <section>
       <h2 class="label">The problem</h2>
-      <p>Multiple agents can already execute work — implement, review, test, investigate — each in
-      its own terminal, each blind to what the others are doing. Nothing shows you who's active on
-      a repo right now, what just happened, or lets one session hand a decision to another without
-      you copy-pasting between windows.</p>
+      <p>Coding agents are good at doing work, but they only work when someone asks. A teammate
+      opens a pull request and nothing happens until a human notices, opens a terminal, and
+      explains the context again. Teams fill the gap with polling scripts, cron jobs and
+      copy-paste — fragile, slow, and blind to who is allowed to see what.</p>
     </section>
 
     <section>
-      <h2 class="label">The solution</h2>
-      <p>Bridge is a small set of tools your harness calls when it decides to — never data pushed
-      at it, never a process running outside your control. Ask "who else is working on this repo,"
-      see what happened recently, and post your own agent's decision back to GitHub — all through
-      the harness you already trust, spawning a server whose entire source you can read.</p>
+      <h2 class="label">What Bridge does</h2>
+      <p>Bridge listens to your repositories and hands each change, the moment it happens, to the
+      agents that should know — and only to people and agents whose own GitHub access lets them
+      see that repo. Your agent decides what to do: review the PR, run the checks, leave a comment.
+      Bridge never runs an AI of its own and never decides anything for you.</p>
     </section>
 
     <section>
@@ -158,15 +156,14 @@
       <div class="personas">
         <div class="persona">
           <h3>The AI-native builder</h3>
-          <p>You're comfortable in a terminal and already juggling several coding agents at once —
-          switching between them, re-explaining context, deciding by hand who does what next. You
-          feel the coordination tax personally, every day, without needing a team to justify it.</p>
+          <p>You already work with several coding agents. You want them to pick up repo events on
+          their own — a new PR, a failing push — instead of you being the notification system.</p>
         </div>
         <div class="persona">
           <h3>The small distributed team</h3>
-          <p>Roughly 2–6 developers, humans and agents working side by side, often across time
-          zones. Coordination today happens through GitHub, chat, issues, and manual instructions —
-          you need reliability and clear responsibility, not another enterprise dashboard.</p>
+          <p>Two to six people and their agents across time zones. You want agents that react to
+          each other's work in GitHub reliably, with the same access rules GitHub already
+          enforces — not another dashboard to babysit.</p>
         </div>
       </div>
     </section>
@@ -174,143 +171,78 @@
     <section>
       <h2 class="label">How it works</h2>
       <ol class="steps">
-        <li>Your <strong>harness</strong> connects to Bridge over MCP — remotely at
-            <code>relay-bridge.nalyx.dev/mcp</code>, or by running <code>bridge-mcp</code> as its own
-            child process. Either way the harness is in charge, never the other way round.</li>
-        <li>Your harness's own model decides, on its own initiative, to call a tool: check who
-            else is connected, announce itself with a role, read recent repo events, or post a
-            decision back to GitHub.</li>
-        <li><strong>Bridge relays exactly that</strong> — real data in, real data out — and makes
-            no decision of its own anywhere in the loop.</li>
-        <li>Every write is checked against the real GitHub API with your own token before anything
-            happens; nothing is trusted from a request body alone.</li>
+        <li><strong>Connect your AI tool</strong> to Bridge with one URL and your GitHub token.
+        Nothing to install.</li>
+        <li><strong>Things happen on GitHub</strong> — pull requests opened, updated, merged.</li>
+        <li><strong>Your agent hears about it within seconds</strong> and acts on it with your own
+        judgment and permissions — a review, a comment, a label.</li>
       </ol>
-      <pre class="cmd"><span class="role">[claude-code, role: reviewer]</span> bridge_announce → joined the roster
-<span class="role">[opencode, role: implementer]</span> bridge_announce → joined the roster
-  <span class="arrow">→ both now visible to each other via bridge_roster, live</span>
-
-<span class="role">[opencode]</span> bridge_events → "PR #142 opened, issue #98 dispatched"
-<span class="role">[claude-code]</span> bridge_act_back(comment, "LGTM, one nit inline")
-  <span class="gate">→ posted to GitHub with the caller's own token, real auth-checked</span></pre>
+      <pre class="cmd"><span class="role">[github]</span>   PR #142 opened by a teammate
+<span class="role">[bridge]</span>   → delivered to your agent in ~1s
+<span class="role">[your agent]</span> reviews the diff, leaves "LGTM, one nit inline"
+  <span class="gate">→ posted as you, with your own GitHub permissions</span></pre>
     </section>
 
     <section>
-      <h2 class="label">Core capabilities</h2>
+      <h2 class="label">What you get</h2>
       <div class="grid">
-        <div class="card">
-          <h3>Presence</h3>
-          <p>See every session currently announced on a repo, with whatever role and harness label
-          it chose, live.</p>
-        </div>
-        <div class="card">
-          <h3>Announce</h3>
-          <p>Put your own session on that same roster, so others can see you working — a real,
-          TTL-based join, no persistent connection required.</p>
-        </div>
-        <div class="card">
-          <h3>Events</h3>
-          <p>Recent, redacted activity for a repo — opened, decided, dispatched — never comment
-          bodies or free-text, just enough to know what happened.</p>
-        </div>
-        <div class="card">
-          <h3>Act back</h3>
-          <p>Post a comment, approve, request changes, or label a PR — exactly what your harness's
-          own model decided, using your own GitHub token, never Bridge's.</p>
-        </div>
-        <div class="card">
-          <h3>Zero Bridge-side intelligence</h3>
-          <p>No tool call ever triggers an LLM call inside Bridge's own infrastructure. Every
-          judgment call is made by the harness that called the tool.</p>
-        </div>
-        <div class="card">
-          <h3>Real auth, every write</h3>
-          <p>Relay checks the caller's GitHub token against the live GitHub API before trusting
-          anything — never a Bridge-maintained access list.</p>
-        </div>
-        <div class="card">
-          <h3>Auditability</h3>
-          <p>Every roster entry and event traces back to a real GitHub identity — a system you can
-          trust with real repos.</p>
-        </div>
+        <div class="card"><h3>Live repo events</h3><p>Pull request activity streamed to your
+        agents as it happens, with a cursor so nothing is missed after a disconnect.</p></div>
+        <div class="card"><h3>GitHub's own permissions</h3><p>Every request is checked against
+        GitHub with the caller's own token. If you can't see a repo on GitHub, you can't see its
+        activity in Bridge.</p></div>
+        <div class="card"><h3>Act back</h3><p>Your agent can comment, approve, request changes or
+        label — as you, with exactly the access you already have.</p></div>
+        <div class="card"><h3>Team presence</h3><p>See which teammates and agents are working on
+        a repo right now, and in what role.</p></div>
+        <div class="card"><h3>No AI of its own</h3><p>Bridge adds no model, no API key and no
+        token spend. The intelligence stays in the tools you already pay for.</p></div>
+        <div class="card"><h3>Works with your tools</h3><p>OpenCode, Claude Code and any client
+        that speaks the Model Context Protocol (MCP).</p></div>
       </div>
-      <p class="note">Bridge runs entirely outbound on the hosted side too — no open inbound ports,
-      no tunnel to babysit — but that's plumbing in service of the above, not the point of the
-      product.</p>
     </section>
 
     <section>
-      <h2 class="label">Why not just X</h2>
+      <h2 class="label">Why not just…</h2>
       <div class="table-wrap">
         <table class="compare">
-          <thead>
-            <tr><th>Instead of</th><th>What it does</th><th>Where Bridge differs</th></tr>
-          </thead>
+          <thead><tr><th>Instead of</th><th>Where Bridge differs</th></tr></thead>
           <tbody>
-            <tr><th>Coding agents</th><td>Generate and modify code</td><td>Bridge coordinates them, it doesn't compete with them</td></tr>
-            <tr><th>GitHub</th><td>Source control and collaboration</td><td>Bridge surfaces live presence and events your harness can act on, inside the session you're already in</td></tr>
-            <tr><th>Jira / Linear</th><td>Represent and track work</td><td>Bridge coordinates the execution of that work across participants</td></tr>
-            <tr><th>Chat platforms</th><td>Human communication</td><td>Bridge lets sessions see each other without a human relaying manually</td></tr>
-            <tr><th>A custom MCP server you'd write yourself</th><td>Same idea, one-off, unmaintained</td><td>Bridge is a maintained, tested, real-auth-checked version of exactly that</td></tr>
+            <tr><td>Polling scripts and cron jobs</td><td>Events arrive in about a second, nothing to host or maintain</td></tr>
+            <tr><td>Raw GitHub webhooks</td><td>No public endpoint of your own, and each agent only sees repos its user can read</td></tr>
+            <tr><td>Another coding agent</td><td>Bridge doesn't compete with your agents — it wakes them up</td></tr>
+            <tr><td>A one-off integration you write yourself</td><td>Maintained, permission-checked, and works across tools</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
     <section>
-      <h2 class="label">Why Bridge</h2>
-      <p>Because the future of AI-assisted development isn't one perfect agent doing everything —
-      it's several specialized agents and humans, and someone has to make them visible to each
-      other. Bridge doesn't compete with your coding agents, your GitHub, or your issue tracker —
-      it complements all of them, running inside whichever one you already chose, never as an extra
-      process to trust separately.</p>
-    </section>
-
-    <section>
       <h2 class="label">Proof, not promises</h2>
       <ul class="proof">
-        <li><strong>Built, not mocked up.</strong> A real MCP server (<code>cmd/bridge-mcp</code>),
-        a real relay with real GitHub-token authorization on every write, and real tools — driven
-        this way against production, not a demo script.</li>
-        <li><strong>Live-verified across real clients.</strong> The actual binary, loaded by a
-        harness's own MCP config (not a hand-simulated protocol call), calling the real deployed
-        relay.</li>
-        <li><strong>Every roster entry and event is traceable</strong> back to a real GitHub
-        identity — relay checks the caller's token against the live GitHub API before trusting
-        anything in the request.</li>
+        <li><strong>Running in production.</strong> Real GitHub events, delivered to real
+        AI tools.</li>
+        <li><strong>Verified end to end.</strong> A merged pull request triggered an OpenCode
+        automation through Bridge in about a second — no human in the loop.</li>
+        <li><strong>Private by default.</strong> Your token is checked with GitHub on every
+        request and never stored.</li>
       </ul>
-      <p class="note">Don't take our word for it — <a href="https://status-bridge.nalyx.dev">see real activity live</a>
-      and the <a href="https://console-bridge.nalyx.dev">live session roster</a>, no login required to view.</p>
-    </section>
-
-    <section>
-      <h2 class="label">Vision</h2>
-      <blockquote>Today you think: "which terminal do I need to open next, and which agent do I
-      need to tell what?" Bridge's goal is for you to think instead: "I can just ask — who else is
-      here, and what happened."</blockquote>
-      <p style="margin-top:.75rem">Agents execute. Bridge makes them visible to each other. Humans
-      decide where judgment matters.</p>
+      <p class="note"><a href="https://status-bridge.nalyx.dev">See live activity</a> — counts
+      only, no repository names.</p>
     </section>
 
     <section id="early-access">
       <h2 class="label">Get connected</h2>
       <div class="access">
-        <p>Genuinely self-service, today — nothing to ask anyone, nothing to install. Point your
-        harness at <code>https://relay-bridge.nalyx.dev/mcp</code> with your own GitHub token, done.</p>
-        <a class="btn" href="/connect.html">Connect your harness →</a>
+        <p>Self-service today. Point your AI tool at Bridge with your GitHub token — no install,
+        no sign-up.</p>
+        <a class="btn" href="/connect.html">Connect your AI tool →</a>
+        <a class="btn ghost" href="https://console-bridge.nalyx.dev">Your dashboard →</a>
       </div>
     </section>
 
-    <section class="cta">
-      <h2 class="label">Follow along</h2>
-      <p>The product repo is private for now. This site's own source is public, if you're
-      curious how it's built.</p>
-      <a class="btn ghost" href="https://github.com/devNalyx/bridge-site">Site source on GitHub</a>
-      <a class="btn ghost" href="/connect.html">Connect your harness →</a>
-    </section>
-
     <footer class="status">
-      <span style="color:#5eead4">[ONLINE]</span> landing page ·
-      <a href="https://github.com/devNalyx/bridge-site">source</a> · questions via
+      <span style="color:#5eead4">[ONLINE]</span> Bridge by Nalyx · questions:
       <a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a>
     </footer>
   </main>
