@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Connect your harness</title>
+  <title>Connect your AI tool — Bridge</title>
   <meta name="description" content="Connect Bridge to Claude Code, OpenCode, Gemini CLI, and other MCP-capable harnesses — a small, real server your harness spawns itself. No sandbox, no API key of its own.">
   <link rel="canonical" href="https://bridge.nalyx.dev/connect.html">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBhMGEwYiIvPjxjaXJjbGUgY3g9IjkiIGN5PSIyMSIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjIxIiByPSIzIiBmaWxsPSIjNWVlYWQ0Ii8+PHBhdGggZD0iTTkgMjFDOSAxMCAyMyAxMCAyMyAyMSIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
@@ -65,107 +65,76 @@
               color: #71717a; font-size: .8rem; }
     a { color: #5eead4; }
     a:focus-visible, .cta a.btn:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+    table.compare { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 32rem; }
+    table.compare th, table.compare td { text-align: left; padding: .75rem .9rem; vertical-align: top; }
+    table.compare thead th { color: #5eead4; font-size: .72rem; text-transform: uppercase;
+      letter-spacing: .06em; border-bottom: 1px solid #26272b; background: #111113; }
+    table.compare tbody th { color: #d1d5db; font-weight: 600; white-space: nowrap; }
+    table.compare tbody td { color: #9ca3af; }
+    table.compare tbody tr + tr th, table.compare tbody tr + tr td { border-top: 1px solid #1c1d21; }
+    table.compare td.tier-live { color: #5eead4; }
   </style>
 </head>
 <body>
   <main>
-    <a class="back" href="/">← Bridge</a>
-    <section class="hero">
-      <h1>Connect your harness<span>_</span></h1>
-      <p><code>bridge-mcp</code> is a small, real MCP server — spawned by <strong>your own
-      harness</strong> as its own child process, never the other way round. No sandbox, no API key
-      or LLM of Bridge's own: every decision is made by your harness's own model, using your own
-      GitHub token.</p>
+    <p><a href="/">← Bridge</a></p>
+    <h1>Connect your AI tool<span>_</span></h1>
+    <p class="sub">One URL and your GitHub token. Nothing to install, no account to create.</p>
+
+    <section>
+      <h2 class="label">1. Get a GitHub token</h2>
+      <p>Use a token that can read the repositories you want your agent to follow — for example
+      <code>gh auth token</code> if you use the GitHub CLI, or a fine-grained personal access
+      token. Bridge checks it with GitHub on every request and never stores it. You only ever see
+      repositories that token can read.</p>
     </section>
 
     <section>
-      <h2 class="label">What it actually is</h2>
-      <p><code>bridge-mcp</code> speaks plain JSON-RPC over stdio — the Model Context Protocol.
-      Your harness starts it, calls its four tools on its own schedule
-      (<code>bridge_roster</code>, <code>bridge_announce</code>, <code>bridge_events</code>,
-      <code>bridge_act_back</code>), and Bridge relays exactly that against its own hosted relay.
-      It never dials out on its own initiative, never runs unless a tool is actually called, and
-      makes no decision of its own anywhere in the loop.</p>
-    </section>
-
-    <section>
-      <h2 class="label">Fastest: remote, nothing to install</h2>
-      <p>Point any harness that speaks MCP over HTTP at Bridge's remote endpoint, with your own
-      GitHub token. The token is checked with GitHub on every request and never stored; you see
-      only repos it can read.</p>
+      <h2 class="label">2. Add Bridge to your tool</h2>
       <pre class="cmd">URL:     https://relay-bridge.nalyx.dev/mcp
 Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
-      <p>OpenCode 2.x (<code>opencode.json</code>), verified live:</p>
+      <p><strong>OpenCode</strong> — in <code>opencode.json</code>:</p>
       <pre class="cmd">{ "mcp": { "servers": { "bridge": {
   "type": "remote",
   "url": "https://relay-bridge.nalyx.dev/mcp",
   "headers": { "Authorization": "Bearer {env:BRIDGE_GITHUB_TOKEN}" } } } } }</pre>
+      <p><strong>Claude Code</strong>:</p>
+      <pre class="cmd">$ claude mcp add --transport http bridge https://relay-bridge.nalyx.dev/mcp \
+    --header "Authorization: Bearer $BRIDGE_GITHUB_TOKEN"</pre>
+      <p>Any other tool that supports remote MCP servers takes the same URL and header.</p>
     </section>
 
     <section>
-      <h2 class="label">Or local: the bridge-mcp binary</h2>
-      <ol class="steps">
-        <li><strong>Build or download <code>bridge-mcp</code>.</strong> A real, public Go binary —
-        <code>go build ./cmd/bridge-mcp</code> from the source repo, or a release build.</li>
-        <li><strong>Register it with your harness's own MCP config</strong> — every harness has its
-        own file or command for this; see the table below.</li>
-        <li><strong>Set your own GitHub token</strong> (<code>BRIDGE_GITHUB_TOKEN</code>) — needed
-        to read a repo's activity (Bridge serves a repo only to a token that can read it) and
-        for <code>bridge_act_back</code>; never sent anywhere but the real GitHub API and
-        Bridge's own relay.</li>
-      </ol>
-      <pre class="cmd">$ claude mcp add bridge -- /absolute/path/to/bridge-mcp
-$ claude mcp list        # confirm it shows "bridge", 4 tools</pre>
+      <h2 class="label">3. Let your agent react</h2>
+      <p>Ask your agent to follow a repository — for example <em>"watch devNalyx/bridge for new
+      pull requests and review them"</em>. In OpenCode, an automation can run on every new event
+      by itself, with no one at the keyboard.</p>
     </section>
 
     <section>
-      <h2 class="label">Supported clients — honest verification tier per client</h2>
-      <p>Every row is <span class="tier-live">live-verified</span> — the real binary, loaded
-      by that client's own MCP config, calling the real deployed relay — or
-      <span class="tier-partial">gates fixed, provider-blocked</span> — a real client bug or gate
-      was found and fixed, reaching a real Bridge tool call, but the client's own model account
-      hit its own credits/quota limit — or <span class="tier-doc">documented</span> — a real,
-      correct config for that client, not yet independently fired in this environment. No row
-      claims more than what was actually done.</p>
+      <h2 class="label">Which tools work</h2>
       <div class="table-wrap">
-        <table class="clients">
-          <thead><tr><th>Client</th><th>Tier</th><th>Config</th></tr></thead>
+        <table class="compare">
+          <thead><tr><th>Tool</th><th>Status</th></tr></thead>
           <tbody>
-            <tr><th>Claude Code</th><td class="tier-live">✅ live-verified</td><td><code>claude mcp add</code></td></tr>
-            <tr><th>OpenCode</th><td class="tier-live">✅ live-verified</td><td><code>opencode.json</code></td></tr>
-            <tr><th>Gemini CLI</th><td class="tier-partial">🟡 gates fixed, quota-blocked</td><td><code>~/.gemini/settings.json</code></td></tr>
-            <tr><th>Codex CLI</th><td class="tier-partial">🟡 gates fixed, credit-blocked</td><td><code>~/.codex/config.toml</code></td></tr>
-            <tr><th>Claude Desktop</th><td class="tier-doc">📄 documented</td><td><code>claude_desktop_config.json</code></td></tr>
-            <tr><th>Cursor</th><td class="tier-doc">📄 documented</td><td><code>.cursor/mcp.json</code></td></tr>
-            <tr><th>Windsurf</th><td class="tier-doc">📄 documented</td><td><code>mcp_config.json</code></td></tr>
-            <tr><th>Cline</th><td class="tier-doc">📄 documented</td><td><code>cline_mcp_settings.json</code></td></tr>
-            <tr><th>Continue.dev</th><td class="tier-doc">📄 documented</td><td><code>config.yaml</code></td></tr>
-            <tr><th>Zed</th><td class="tier-doc">📄 documented</td><td><code>settings.json</code></td></tr>
+            <tr><td>OpenCode</td><td class="tier-live">✅ verified, including automations that fire on new events</td></tr>
+            <tr><td>Claude Code</td><td class="tier-live">✅ supported</td></tr>
+            <tr><td>Other MCP clients (Cursor, Windsurf, Zed, Gemini CLI, Codex…)</td><td>Should work with the same settings; tell us if one doesn't</td></tr>
           </tbody>
         </table>
       </div>
-      <p style="margin-top:1rem">Full per-client config blocks and every corner case are in the
-      project's own onboarding runbook — reach out (<a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a>)
-      for early access to it while the source repo is still private.</p>
     </section>
 
     <section>
-      <h2 class="label">Honest, current limits</h2>
-      <p>Self-wake — a harness checking in on its own, with no human prompting it — is not proven
-      the same way across every client. Claude Code's native scheduling and a real OpenCode plugin
-      both genuinely work; the rest are real gaps, not silently assumed to work the same way.</p>
-    </section>
-
-    <section class="cta">
-      <h2 class="label">Get started</h2>
-      <a class="btn" href="mailto:ali@nalyx.dev">Ask for the onboarding runbook →</a>
-      <a class="btn ghost" href="https://console-bridge.nalyx.dev">See the live roster →</a>
+      <h2 class="label">Prefer running it locally?</h2>
+      <p>A local version that your tool starts itself is available too.
+      <a href="mailto:ali@nalyx.dev">Ask for it</a>.</p>
     </section>
 
     <footer class="status">
-      <span style="color:#5eead4">[ONLINE]</span> part of
-      <a href="/">Bridge</a> · questions via
-      <a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a>
+      <span style="color:#5eead4">[ONLINE]</span> <a href="/">Bridge</a> · questions:
+      <a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a> ·
+      <a href="https://console-bridge.nalyx.dev">your dashboard</a>
     </footer>
   </main>
 </body>
