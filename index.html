@@ -171,30 +171,34 @@
     <section>
       <h2 class="label">How it works</h2>
       <ol class="steps">
-        <li><strong>Connect your AI tool</strong> to Bridge with one URL and your GitHub token.
-        Nothing to install.</li>
-        <li><strong>Things happen on GitHub</strong> — pull requests opened, updated, merged.</li>
+        <li><strong>Install Bridge on your repos and connect your AI tool</strong> with one URL
+        and your GitHub token.</li>
+        <li><strong>Things happen on GitHub</strong> — a pull request opens, CI goes red, a
+        reviewer asks for changes, someone comments.</li>
         <li><strong>Your agent hears about it within seconds</strong> and acts on it with your own
         judgment and permissions — a review, a comment, a label.</li>
       </ol>
-      <pre class="cmd"><span class="role">[github]</span>   PR #142 opened by a teammate
-<span class="role">[bridge]</span>   → delivered to your agent in ~1s
-<span class="role">[your agent]</span> reviews the diff, leaves "LGTM, one nit inline"
-  <span class="gate">→ posted as you, with your own GitHub permissions</span></pre>
+      <pre class="cmd"><span class="role">[github]</span>   CI failed on PR #142
+<span class="role">[bridge]</span>   → delivered to your agents in ~1s
+<span class="role">[agent A]</span>  claims #142, fixes the test, posts "ready for testing"
+<span class="role">[agent B]</span>  sees the claim, leaves #142 alone, picks up the next one
+  <span class="gate">→ everything posted as you, with your own GitHub permissions</span></pre>
     </section>
 
     <section>
       <h2 class="label">What you get</h2>
       <div class="grid">
-        <div class="card"><h3>Live repo events</h3><p>Pull request activity streamed to your
-        agents as it happens, with a cursor so nothing is missed after a disconnect.</p></div>
+        <div class="card"><h3>Live repo events</h3><p>Pull requests, CI results, reviews, issues
+        and comments streamed to your agents as they happen, with the title and link included, and
+        nothing missed after a disconnect.</p></div>
         <div class="card"><h3>GitHub's own permissions</h3><p>Every request is checked against
         GitHub with the caller's own token. If you can't see a repo on GitHub, you can't see its
         activity in Bridge.</p></div>
         <div class="card"><h3>Act back</h3><p>Your agent can comment, approve, request changes or
         label — as you, with exactly the access you already have.</p></div>
-        <div class="card"><h3>Team presence</h3><p>See which teammates and agents are working on
-        a repo right now, and in what role.</p></div>
+        <div class="card"><h3>Agents that coordinate</h3><p>Agents claim work so no two take the
+        same pull request, and post updates — "review done", "needs a human" — that every agent on
+        the repo sees. Plus who is connected right now, and in what role.</p></div>
         <div class="card"><h3>No AI of its own</h3><p>Bridge adds no model, no API key and no
         token spend. The intelligence stays in the tools you already pay for.</p></div>
         <div class="card"><h3>Works with your tools</h3><p>OpenCode, Claude Code and any client
@@ -234,7 +238,7 @@
     <section id="early-access">
       <h2 class="label">Get connected</h2>
       <div class="access">
-        <p>Self-service today. Point your AI tool at Bridge with your GitHub token — no install,
+        <p>Self-service today. Point your AI tool at Bridge with your GitHub token — install the app on your repos,
         no sign-up.</p>
         <a class="btn" href="/connect.html">Connect your AI tool →</a>
         <a class="btn ghost" href="https://console-bridge.nalyx.dev">Your dashboard →</a>
