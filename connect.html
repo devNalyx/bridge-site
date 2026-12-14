@@ -89,15 +89,30 @@
     </section>
 
     <section>
-      <h2 class="label">The process — genuinely self-service, no one to ask</h2>
+      <h2 class="label">Fastest: remote, nothing to install</h2>
+      <p>Point any harness that speaks MCP over HTTP at Bridge's remote endpoint, with your own
+      GitHub token. The token is checked with GitHub on every request and never stored; you see
+      only repos it can read.</p>
+      <pre class="cmd">URL:     https://relay-bridge.nalyx.dev/mcp
+Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
+      <p>OpenCode 2.x (<code>opencode.json</code>), verified live:</p>
+      <pre class="cmd">{ "mcp": { "servers": { "bridge": {
+  "type": "remote",
+  "url": "https://relay-bridge.nalyx.dev/mcp",
+  "headers": { "Authorization": "Bearer {env:BRIDGE_GITHUB_TOKEN}" } } } } }</pre>
+    </section>
+
+    <section>
+      <h2 class="label">Or local: the bridge-mcp binary</h2>
       <ol class="steps">
         <li><strong>Build or download <code>bridge-mcp</code>.</strong> A real, public Go binary —
         <code>go build ./cmd/bridge-mcp</code> from the source repo, or a release build.</li>
         <li><strong>Register it with your harness's own MCP config</strong> — every harness has its
         own file or command for this; see the table below.</li>
         <li><strong>Set your own GitHub token</strong> (<code>BRIDGE_GITHUB_TOKEN</code>) — needed
-        for <code>bridge_announce</code> and <code>bridge_act_back</code>, never sent anywhere but
-        the real GitHub API and Bridge's own relay.</li>
+        to read a repo's activity (Bridge serves a repo only to a token that can read it) and
+        for <code>bridge_act_back</code>; never sent anywhere but the real GitHub API and
+        Bridge's own relay.</li>
       </ol>
       <pre class="cmd">$ claude mcp add bridge -- /absolute/path/to/bridge-mcp
 $ claude mcp list        # confirm it shows "bridge", 4 tools</pre>
