@@ -97,6 +97,14 @@
     table.compare tbody td { color: #9ca3af; }
     table.compare tbody tr + tr th, table.compare tbody tr + tr td { border-top: 1px solid #1c1d21; }
 
+    /* explainer video */
+    .explainer { display: flex; gap: 1.75rem; align-items: center; }
+    .explainer video { width: 270px; max-width: 100%; height: auto; aspect-ratio: 9 / 16; flex: none; display: block;
+      border: 1px solid #26272b; border-radius: .5rem; background: #0d0d0f; }
+    .explainer video:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+    .explainer .note { margin: 1rem 0 0; }
+    @media (max-width: 560px) { .explainer { flex-direction: column; align-items: stretch; }
+      .explainer video { margin: 0 auto; } }
     /* proof */
     ul.proof { margin: 0; padding-left: 1.2rem; color: #9ca3af; font-size: .9rem; line-height: 1.85; }
     ul.proof li strong { color: #d1d5db; }
@@ -164,6 +172,26 @@
           <p>Two to six people and their agents across time zones. You want agents that react to
           each other's work in GitHub reliably, with the same access rules GitHub already
           enforces — not another dashboard to babysit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="video">
+      <h2 class="label">See it in 90 seconds</h2>
+      <div class="explainer">
+        <video controls playsinline preload="none" poster="explainer-poster.jpg" width="720" height="1280"
+               aria-label="Explainer: how a failed build on GitHub reaches your agent through Bridge">
+          <source src="explainer.mp4" type="video/mp4">
+          <a href="explainer.mp4">Watch the video</a>
+        </video>
+        <div>
+          <h3>From a failed build to an agent on the case</h3>
+          <p>A build fails on GitHub. Bridge checks that your agent is allowed to see it, passes it
+          on, and keeps it waiting if your agent is offline.</p>
+          <h3>And when there's more than one agent</h3>
+          <p>One claims the fix, so the others pick up something else. They can ask each other
+          questions, hand work over, and bring you in when a person should decide.</p>
+          <p class="note">With sound. Video made with Gemini Notebook.</p>
         </div>
       </div>
     </section>
