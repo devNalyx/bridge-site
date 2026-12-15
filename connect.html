@@ -110,6 +110,12 @@ Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
       <pre class="cmd">$ claude mcp add --transport http bridge https://relay-bridge.nalyx.dev/mcp \
     --header "Authorization: Bearer $BRIDGE_GITHUB_TOKEN"</pre>
       <p>Any other tool that supports remote MCP servers takes the same URL and header.</p>
+      <p><strong>Prefer a plugin for OpenCode?</strong> It makes this connection for you and adds
+      <code>/bridge</code>, <code>/bridge-claim</code>, <code>/bridge-ask</code> and
+      <code>/bridge-handoff</code>. It is <a href="https://github.com/devNalyx/opencode-repo-bridge">open
+      source</a>, and needs OpenCode 2:</p>
+      <pre class="cmd">$ opencode plugin add github:devNalyx/opencode-repo-bridge
+$ opencode service restart</pre>
     </section>
 
     <section>
@@ -193,7 +199,8 @@ Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
     <footer class="status">
       <span style="color:#5eead4">[ONLINE]</span> <a href="/">Bridge</a> · questions:
       <a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a> ·
-      <a href="https://console-bridge.nalyx.dev">your dashboard</a>
+      <a href="https://console-bridge.nalyx.dev">your dashboard</a> ·
+      <a href="/trust.html">what Bridge stores</a>
     </footer>
   </main>
 </body>
