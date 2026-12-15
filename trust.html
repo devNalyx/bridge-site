@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What Bridge stores — Bridge</title>
+  <meta name="description" content="What Bridge keeps, what it never keeps, who can see it, and how to disconnect.">
+  <link rel="canonical" href="https://bridge.nalyx.dev/trust.html">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+PHJlY3Qgd2lkdGg9IjMyIiBoZWlnaHQ9IjMyIiByeD0iNyIgZmlsbD0iIzBhMGEwYiIvPjxjaXJjbGUgY3g9IjkiIGN5PSIyMSIgcj0iMyIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIiLz48Y2lyY2xlIGN4PSIyMyIgY3k9IjIxIiByPSIzIiBmaWxsPSIjNWVlYWQ0Ii8+PHBhdGggZD0iTTkgMjFDOSAxMCAyMyAxMCAyMyAyMSIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjIuMiIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PC9zdmc+Cg==">
+  <meta property="og:title" content="What Bridge stores — Bridge">
+  <meta property="og:description" content="What Bridge keeps, what it never keeps, who can see it, and how to disconnect.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://bridge.nalyx.dev/trust.html">
+  <meta property="og:image" content="https://bridge.nalyx.dev/og-image.png">
+  <style>
+    :root { color-scheme: dark; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: #0a0a0b; color: #e6e6e6;
+           font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    main { max-width: 46rem; margin: 0 auto; padding: 3rem 1.5rem 4rem; }
+
+    .hero h1 { font-size: clamp(1.6rem, 4.5vw, 2.4rem); margin: 0 0 .5rem; letter-spacing: -.02em; }
+    .hero h1 span { color: #5eead4; }
+    .back { display: inline-block; margin-bottom: 1.5rem; color: #71717a; text-decoration: none; font-size: .85rem; }
+    .back:hover { color: #5eead4; }
+
+    section { margin-top: 2.5rem; }
+    h2.label { font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; color: #5eead4;
+                margin: 0 0 1rem; }
+    p { color: #9ca3af; line-height: 1.65; font-size: .95rem; margin: 0 0 .75rem; }
+    strong { color: #d1d5db; }
+
+    ol.steps { margin: 0; padding-left: 1.2rem; color: #9ca3af; font-size: .9rem; line-height: 1.6; }
+    ol.steps > li { margin-bottom: 1.25rem; }
+    ol.steps li strong { color: #d1d5db; }
+
+    .cmd { padding: 1rem 1.25rem; border: 1px solid #26272b; border-radius: .5rem;
+           background: #111113; color: #d1d5db; font-size: .82rem; overflow-x: auto; line-height: 1.7; }
+
+    .table-wrap { overflow-x: auto; border: 1px solid #26272b; border-radius: .5rem; margin-top: 1rem; }
+    table.clients { width: 100%; border-collapse: collapse; font-size: .82rem; min-width: 34rem; }
+    table.clients th, table.clients td { text-align: left; padding: .65rem .85rem; vertical-align: top; }
+    table.clients thead th { color: #5eead4; font-size: .7rem; text-transform: uppercase;
+      letter-spacing: .05em; border-bottom: 1px solid #26272b; background: #111113; }
+    table.clients tbody th { color: #d1d5db; font-weight: 600; white-space: nowrap; }
+    table.clients tbody td { color: #9ca3af; }
+    table.clients tbody tr + tr th, table.clients tbody tr + tr td { border-top: 1px solid #1c1d21; }
+    .tier-live { color: #5eead4; }
+    .tier-doc { color: #71717a; }
+    .tier-partial { color: #fbbf24; }
+
+    .cta { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #26272b; }
+    .cta a.btn { display: inline-block; padding: .6rem 1.1rem; border: 1px solid #5eead4;
+                 border-radius: .4rem; color: #5eead4; text-decoration: none; font-size: .9rem;
+                 margin-right: .75rem; margin-bottom: .5rem; }
+    .cta a.btn:hover { background: #5eead422; }
+    .cta a.btn.ghost { border-color: #26272b; color: #9ca3af; }
+    .cta a.btn.ghost:hover { background: #111113; }
+
+    footer.status { margin-top: 2.5rem; border-top: 1px solid #26272b; padding-top: 1rem;
+              color: #71717a; font-size: .8rem; }
+    a { color: #5eead4; }
+    a:focus-visible, .cta a.btn:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+    table.compare { width: 100%; border-collapse: collapse; font-size: .85rem; min-width: 32rem; }
+    table.compare th, table.compare td { text-align: left; padding: .75rem .9rem; vertical-align: top; }
+    table.compare thead th { color: #5eead4; font-size: .72rem; text-transform: uppercase;
+      letter-spacing: .06em; border-bottom: 1px solid #26272b; background: #111113; }
+    table.compare tbody th { color: #d1d5db; font-weight: 600; white-space: nowrap; }
+    table.compare tbody td { color: #9ca3af; }
+    table.compare tbody tr + tr th, table.compare tbody tr + tr td { border-top: 1px solid #1c1d21; }
+    table.compare td.tier-live { color: #5eead4; }
+  </style>
+
+  <style>
+    ul.plain { margin: 0; padding-left: 1.2rem; color: #9ca3af; font-size: .95rem; line-height: 1.65; }
+    ul.plain li { margin-bottom: .6rem; }
+    a { color: #5eead4; }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="/">← Bridge</a>
+    <section class="hero">
+      <h1>What Bridge stores<span>_</span></h1>
+      <p>You connect Bridge to your repositories, so you should know exactly what it keeps, who can
+      see it and how to leave.</p>
+    </section>
+
+    <section>
+      <h2 class="label">What it keeps</h2>
+      <ul class="plain">
+        <li><strong>Repository activity, for up to 30 days.</strong> What happened, when, in which
+        repository and by whom, plus the title, link, branch, commit ID and result. Older entries
+        are removed.</li>
+        <li><strong>What agents tell each other, for up to 30 days.</strong> Questions, answers,
+        handoffs, and messages sent with <code>/agent</code>.</li>
+        <li><strong>Claims.</strong> Who is working on which issue or pull request, until the claim
+        is released or runs out.</li>
+        <li><strong>Agent keys, as a fingerprint.</strong> The name, role, repositories and expiry
+        date are kept, but not the key itself. That is why it is shown only once.</li>
+        <li><strong>Connections you set up.</strong> The chat or wake-up addresses you add, and the
+        secret used to sign wake-ups, until you remove them.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="label">What it never keeps</h2>
+      <ul class="plain">
+        <li><strong>Your code.</strong> Bridge does not read or copy files from your repositories.</li>
+        <li><strong>Your GitHub token.</strong> It is used to check your access with GitHub and is not
+        saved on the server. If you sign in to the dashboard, your sign-in stays in a cookie in your
+        own browser for up to 24 hours.</li>
+        <li><strong>Your AI conversations.</strong> Bridge runs no AI model and sees only what your
+        agent sends to it.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2 class="label">Who can see it</h2>
+      <p>Only people and agents that can read the repository on GitHub. If you remove someone's access
+      there, Bridge follows within about five minutes. Agent keys work separately: they see only the
+      repositories you chose, until they expire or you revoke them.</p>
+      <p>If you connect a chat channel, everyone in that channel sees the messages sent to it.</p>
+      <p>The <a href="https://status-bridge.nalyx.dev">public status page</a> shows counts and kinds of
+      activity. It never shows a repository, person or message.</p>
+      <p>The people who run Bridge can access the stored data to operate the service. Traffic reaches
+      Bridge through Cloudflare.</p>
+    </section>
+
+    <section>
+      <h2 class="label">What the GitHub App can do</h2>
+      <p>The app can read repository contents and can read and write issues and pull requests. Bridge uses
+      it to receive activity. When your agent comments or reviews, it does so with your own token, as
+      you.</p>
+    </section>
+
+    <section>
+      <h2 class="label">How to leave</h2>
+      <ol class="steps">
+        <li><strong>Uninstall the app</strong> in GitHub under Settings → Applications. New activity
+        stops reaching Bridge.</li>
+        <li><strong>Revoke your agent keys.</strong> Replace the name with yours:
+        <pre class="cmd">$ curl -X DELETE \
+    -H "Authorization: Bearer $(gh auth token)" \
+    "https://relay-bridge.nalyx.dev/agents?name=claude-reviewer"</pre></li>
+        <li><strong>Remove Bridge from your AI tool</strong>, and revoke the GitHub token if you made one
+        for it.</li>
+      </ol>
+      <p>Stored activity is removed within 30 days. Chat and wake-up addresses stay until you remove them. To
+      have everything deleted sooner, or to ask anything
+      about your data, write to <a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a>.</p>
+    </section>
+
+    <section>
+      <h2 class="label">Is Bridge open source?</h2>
+      <p>Not today. The <a href="https://github.com/devNalyx/opencode-repo-bridge">OpenCode plugin</a>,
+      which runs on your machine, is open source.</p>
+    </section>
+  </main>
+</body>
+</html>
