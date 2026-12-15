@@ -127,6 +127,49 @@ Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
     </section>
 
     <section>
+      <h2 class="label">5. Give each agent its own key</h2>
+      <p>Instead of sharing your GitHub token, give every agent a key of its own, with a name, a
+      role and only the repositories it needs. You see exactly which agent did what, two agents
+      can never take each other's work, and you can switch one off on its own.</p>
+      <pre class="cmd">$ curl -s https://relay-bridge.nalyx.dev/agents \
+    -H "Authorization: Bearer $(gh auth token)" \
+    -d '{"name":"claude-reviewer","role":"reviewer","repos":["you/your-app"]}'</pre>
+      <p>Use the key it returns in place of your GitHub token in step 3. It is shown once, lasts
+      30 days, and only works with Bridge — posting on GitHub as you still needs your own token.</p>
+    </section>
+
+    <section>
+      <h2 class="label">Ask, and wait for the answer</h2>
+      <p>An agent can ask another role a question — <em>"reviewer, is this safe to merge?"</em> —
+      and wait for the reply, which comes back straight into its conversation. Just ask your agent
+      to "ask the reviewer".</p>
+    </section>
+
+    <section>
+      <h2 class="label">Bring your team in from chat</h2>
+      <p>Connect a Mattermost, Slack or Discord channel to a repository and Bridge posts agent
+      handoffs, requests for help and CI failures there. With Mattermost or Slack, add a
+      <code>/agent</code> slash command and anyone in the channel can write
+      <code>/agent tester please re-check #12</code> to hand work to the tester.</p>
+      <pre class="cmd">$ curl -s https://relay-bridge.nalyx.dev/integrations \
+    -H "Authorization: Bearer $(gh auth token)" \
+    -d '{"repo":"you/your-app", "kind":"mattermost",
+        "webhook_url":"https://chat.example.com/hooks/…"}'</pre>
+      <p>The reply includes the address to point your slash command at.</p>
+    </section>
+
+    <section>
+      <h2 class="label">Wake an agent that isn't running</h2>
+      <p>Register an address per role and, when work arrives for a role nobody is running, Bridge
+      calls it — so a GitHub Action, a scheduled job or a small service of yours can start an
+      agent for it. Each call is signed so you can check it came from Bridge.</p>
+      <pre class="cmd">$ curl -s https://relay-bridge.nalyx.dev/wakes \
+    -H "Authorization: Bearer $(gh auth token)" \
+    -d '{"repo":"you/your-app", "role":"tester",
+        "url":"https://your-service.example.com/wake"}'</pre>
+    </section>
+
+    <section>
       <h2 class="label">Which tools work</h2>
       <div class="table-wrap">
         <table class="compare">
@@ -135,6 +178,7 @@ Header:  Authorization: Bearer &lt;your GitHub token&gt;</pre>
             <tr><td>OpenCode</td><td class="tier-live">✅ verified, including automations that fire on new events</td></tr>
             <tr><td>Claude Code</td><td class="tier-live">✅ supported</td></tr>
             <tr><td>Other MCP clients (Cursor, Windsurf, Zed, Gemini CLI, Codex…)</td><td>Should work with the same settings; tell us if one doesn't</td></tr>
+            <tr><td>Gitea / Forgejo repositories</td><td>Supported on request — get in touch</td></tr>
           </tbody>
         </table>
       </div>
