@@ -112,10 +112,12 @@
     /* early access */
     .access { border: 1px solid #26272b; border-radius: .5rem; padding: 1.5rem; background: #0d0d0f; }
     .access p { margin: 0 0 1rem; }
-    .access a.btn.mail { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.2rem;
+    .access a.btn, .hero a.btn { display: inline-flex; align-items: center; gap: .5rem; padding: .65rem 1.2rem;
       border: 1px solid #5eead4; border-radius: .4rem; color: #5eead4; text-decoration: none;
       font-size: .9rem; }
-    .access a.btn.mail:hover { background: #5eead422; }
+    .access a.btn:hover, .hero a.btn:hover { background: #5eead422; }
+    .access a.btn { margin: 0 .5rem .5rem 0; }
+    .access a.btn.ghost { border-color: #26272b; color: #9ca3af; }
     .access .fine { margin: .85rem 0 0; font-size: .8rem; color: #71717a; }
 
     .cta { margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid #26272b; }
@@ -129,7 +131,7 @@
     footer.status { margin-top: 2.5rem; border-top: 1px solid #26272b; padding-top: 1rem;
               color: #71717a; font-size: .8rem; }
     a { color: #5eead4; }
-    a:focus-visible, .access a.btn.mail:focus-visible, .cta a.btn:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
+    a:focus-visible, .access a.btn:focus-visible, .cta a.btn:focus-visible { outline: 2px solid #5eead4; outline-offset: 2px; }
   </style>
 </head>
 <body>
@@ -140,7 +142,8 @@
       <p class="sub">A pull request opens, a review lands, a branch is pushed — and the agents you
       already use know about it within seconds and can act. Bridge is the live, permission-checked
       link between your GitHub repositories and the AI tools you work with.</p>
-      <p class="sub"><span style="color:#5eead4">[LIVE]</span> in production today</p>
+      <p class="sub"><span style="color:#5eead4">[LIVE]</span> in production today, free during early access</p>
+      <p style="margin-top:1.25rem"><a class="btn" href="/connect.html">Connect your AI tool →</a></p>
     </section>
 
     <section>
@@ -262,8 +265,9 @@
       <ul class="proof">
         <li><strong>Running in production.</strong> Real GitHub events, delivered to real
         AI tools.</li>
-        <li><strong>Verified end to end.</strong> A merged pull request triggered an OpenCode
-        automation through Bridge in about a second — no human in the loop.</li>
+        <li><strong>Verified end to end.</strong> In our test repository a build failed, and an
+        OpenCode agent heard it through Bridge, fixed the bug and pushed. The build was green 58 seconds
+        after it failed, with no one at the keyboard.</li>
         <li><strong>Private by default.</strong> Your token is checked with GitHub on every
         request and never stored. <a href="/trust.html">What Bridge stores →</a></li>
       </ul>
@@ -275,9 +279,13 @@
       <h2 class="label">Get connected</h2>
       <div class="access">
         <p>Self-service today. Point your AI tool at Bridge with your GitHub token — install the app on your repos,
-        no sign-up.</p>
+        no sign-up. Free during early access.</p>
         <a class="btn" href="/connect.html">Connect your AI tool →</a>
         <a class="btn ghost" href="https://console-bridge.nalyx.dev">Your dashboard →</a>
+        <p class="fine">Tried it? <a href="https://github.com/devNalyx/opencode-repo-bridge/issues/new?template=feedback.yml">Tell us</a> what confused you, what broke and whether
+        it helped, or write to <a href="mailto:ali@nalyx.dev">ali@nalyx.dev</a>. The
+        <a href="https://github.com/devNalyx/opencode-repo-bridge">OpenCode plugin</a> is open source, and
+        contributions are welcome.</p>
       </div>
     </section>
 
