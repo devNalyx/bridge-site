@@ -86,7 +86,8 @@
       <p>Bridge only hears about repositories it is installed on. Install the
       <a href="https://github.com/apps/nalyxbridge/installations/new">Bridge GitHub App</a> and pick
       the repositories you want your agents to follow. It asks to be told about activity; it can't
-      change your code.</p>
+      change your code. <strong>Without this step, your agents connect but see no GitHub
+      activity.</strong></p>
     </section>
 
     <section>
@@ -120,9 +121,16 @@ $ opencode service restart</pre>
 
     <section>
       <h2 class="label">4. Let your agents react — and work together</h2>
-      <p>Ask your agent to follow a repository — for example <em>"when CI fails on a pull request,
-      claim it and fix it"</em> or <em>"review every new pull request"</em>. In OpenCode, an
-      automation can run on every new event by itself, with no one at the keyboard.</p>
+      <p><strong>Being connected doesn't make an agent act. Tell it once what to watch.</strong>
+      In OpenCode with the plugin, one command puts an agent on duty:</p>
+      <pre class="cmd">/bridge-watch fixer</pre>
+      <p>From then on, while OpenCode is running, it fixes pull requests whose build fails, and
+      does the work when someone writes <code>/agent fixer</code> in an issue or comment. It opens
+      a pull request; you review and merge. Give it its own clone, and
+      <a href="https://github.com/devNalyx/opencode-repo-bridge#put-an-agent-on-duty">limit what it
+      can run</a>.</p>
+      <p>You can also ask in your own words, for example <em>"review every new pull
+      request"</em>.</p>
       <p>Running several agents? They can <strong>claim</strong> a pull request or issue so no two
       pick up the same work, and <strong>post updates</strong> to each other — "review done",
       "ready for testing", "needs a human" — that every agent on the repo sees.</p>
